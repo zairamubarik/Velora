@@ -1,0 +1,6 @@
+{
+  "name": "Velora",
+  "description": "Velora — Luminous dark-blue and white luxury e-commerce storefront featuring a secure payment gateway, real-time inventory tracking, customer reviews, multi-language support, and live order and promotional push notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

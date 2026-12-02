@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --velora-navy: #061128;
+    --velora-royal: #0B1F44;
+    --velora-sapphire: #1D4ED8;
+    --velora-ice: #60A5FA;
+    --velora-surface: #F8FAFC;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Luminous specular sheen sweep ("chamak") using compositor-only transform */
+@keyframes velora-sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.velora-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.velora-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.velora-shimmer:hover::after,
+.velora-shimmer:focus-visible::after {
+  animation: velora-sheen-sweep 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle sapphire prism refraction surface for dark-blue luxury frames */
+.velora-navy-prism {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(59, 130, 246, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(147, 197, 253, 0.14) 0%, transparent 42%),
+    linear-gradient(145deg, #040B1B 0%, #061128 48%, #0B1F44 100%);
+}
+
+/* Gentle continuous ambient gleam for featured badges/elements (compositor only) */
+@keyframes velora-ambient-gleam {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(8px, -6px, 0) scale(1.04);
+  }
+}
+
+.velora-gleam-orb {
+  animation: velora-ambient-gleam 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .velora-shimmer:hover::after,
+  .velora-shimmer:focus-visible::after,
+  .velora-gleam-orb {
+    animation: none !important;
+  }
+}
